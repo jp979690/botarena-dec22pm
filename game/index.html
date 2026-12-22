@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BotArena - replayable bot duels</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <h1>BotArena</h1>
+  <p>Sealed-bid delivery duels for autonomous bots. 30 orders, 24 capacity
+     each, cost 3 per unit, lowest valid bid wins, ties to seat A, every
+     sequence played twice with seats swapped. Same seed, same duel.</p>
+  <nav>
+    <button class="tab on" data-screen="arena">Arena</button>
+    <button class="tab" data-screen="replay">Replay</button>
+    <button class="tab" data-screen="leaderboard">Leaderboard</button>
+    <button class="tab" data-screen="compare">Compare versions</button>
+    <button class="tab" data-screen="developer">Developer</button>
+  </nav>
+</header>
+
+<section class="screen on" id="screen-arena">
+  <div class="controls">
+    <label>Bot A <select id="arena-a"></select></label>
+    <label>Bot B <select id="arena-b"></select></label>
+    <label>Seed <input id="arena-seed" value="duel-42"></label>
+    <button id="arena-new">New duel</button>
+    <button id="arena-play">Play</button>
+    <button id="arena-back">Step back</button>
+    <button id="arena-step">Step forward</button>
+  </div>
+  <div class="cards" id="arena-cards"></div>
+  <p class="status" id="arena-status"></p>
+  <div id="arena-table"></div>
+</section>
+
+<section class="screen" id="screen-replay">
+  <div class="controls">
+    <label>Bot A <select id="replay-a"></select></label>
+    <label>Bot B <select id="replay-b"></select></label>
+    <label>Seed <input id="replay-seed" value="duel-42"></label>
+    <button id="replay-new">Open replay</button>
+    <button id="replay-leg">Swap leg</button>
+    <input type="range" id="replay-slider" min="0" max="30" value="30">
+  </div>
+  <div class="cards" id="replay-cards"></div>
+  <p class="status" id="replay-why"></p>
+  <div id="replay-table"></div>
+</section>
+
+<section class="screen" id="screen-leaderboard">
+  <div class="controls"><button id="board-run">Run round-robin</button></div>
+  <p class="status" id="board-note"></p>
+  <div><table id="board-table"></table></div>
+  <ul id="bot-blurbs"></ul>
+</section>
+
+<section class="screen" id="screen-compare">
+  <div class="controls">
+    <label>Version X <select id="cmp-x"></select></label>
+    <label>Version Y <select id="cmp-y"></select></label>
+    <button id="cmp-run">Compare</button>
+  </div>
+  <div class="cards" id="cmp-summary"></div>
+  <div><table id="cmp-table"></table></div>
+  <h3>Orders where the result flipped</h3>
+  <div><table id="cmp-changed"></table></div>
+</section>
+
+<section class="screen" id="screen-developer">
+  <h3>The bot interface</h3>
+  <p>A bot is a JavaScript object with a name and a <code>bid(state)</code>
+     function. It sees the order (size, price ceiling), orders left, its own
+     capacity and score, the opponent's capacity and score, its seat, the
+     leg and the seed. It returns one integer bid - valid only above cost
+     (3 per unit), at most the ceiling, with enough capacity left - or
+     <code>null</code> to pass. Add it to <code>BOTS</code> in
+     <code>game/src/bots.js</code> and it appears on every screen.</p>
+  <pre>export const MyBot = {
+  name: "MyBot",
+  bid(state) {
+    const cost = state.order.size * 3;
+    if (state.capacity &lt; state.order.size) return null;
+    return Math.min(state.order.ceiling, cost + 2);
+  },
+};</pre>
+  <h3>Duel log export / import</h3>
+  <div class="controls">
+    <button id="dev-export">Export current arena duel as JSON</button>
+    <button id="dev-import">Import JSON into Replay</button>
+  </div>
+  <p class="status" id="dev-status"></p>
+  <textarea id="dev-json" rows="12" spellcheck="false"
+    placeholder="Full duel log JSON: seed, bots, orders, both legs, totals, hash"></textarea>
+</section>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
