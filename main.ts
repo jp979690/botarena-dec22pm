@@ -29,5 +29,6 @@ const caps: DossierCaps = {
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
 // Resubmission pass 2026-12-23: rechecked dossier caps against
 // the kit limits; game, screenshots and dossier stay in bounds,
-// and the entry still runs with no install step.
+// and the entry still runs with no install step. The arena
+// itself lives in game/ and needs no network at runtime.
 console.log('BotArena dossier written to', out);
