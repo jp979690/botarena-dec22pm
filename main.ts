@@ -25,4 +25,6 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
+// Resubmission pass 2026-12-23: rechecked dossier caps against the
+// kit limits; game, screenshots and dossier all stay in bounds.
 console.log('BotArena dossier written to', out);
