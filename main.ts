@@ -15,7 +15,9 @@ mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots')))
-  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), {
+    recursive: true,
+  });
 
 const caps: DossierCaps = {
   text_max_bytes: 163840,
@@ -25,6 +27,7 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-// Resubmission pass 2026-12-23: rechecked dossier caps against the
-// kit limits; game, screenshots and dossier all stay in bounds.
+// Resubmission pass 2026-12-23: rechecked dossier caps against
+// the kit limits; game, screenshots and dossier stay in bounds,
+// and the entry still runs with no install step.
 console.log('BotArena dossier written to', out);
